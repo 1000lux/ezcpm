@@ -24,11 +24,11 @@
         "alternateName": ["천룩스", "ezcpm"],
         "url": "https://1000lux.github.io/ezcpm/",
         "sameAs": [
-          "http://www.ezcpm.co.kr/",
+          "https://www.ezcpm.co.kr/",
           "https://blog.naver.com/ezcpm",
           "https://youtube.com/@1000lux"
         ],
-        "telephone": "+82-2-409-5455",
+        "telephone": "+82-10-3342-0101",
         "email": "sikiss@naver.com",
         "address": {
           "@type": "PostalAddress",
@@ -176,10 +176,13 @@
     .btn {
       display: inline-block;
       text-decoration: none;
+      font-family: inherit;
       font-weight: 700;
       font-size: 15px;
       padding: 12px 20px;
       border-radius: 10px;
+      border: none;
+      cursor: pointer;
       transition: opacity 0.15s;
     }
     .btn:hover { opacity: 0.9; }
@@ -336,10 +339,11 @@
         LH·도시공사 등 공공 제출용 공정표, 적정공기분석보고서(공기적정성검토), 공정요원 파견을 수행합니다.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:sikiss@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EA%B3%B5%EC%A0%95%ED%91%9C%C2%B7%EC%A0%81%EC%A0%95%EA%B3%B5%EA%B8%B0%EB%B6%84%EC%84%9D">이메일 견적 문의</a>
-        <a class="btn btn-outline" href="tel:02-409-5455">전화 02-409-5455</a>
+        <button type="button" class="btn btn-primary" onclick="copyEmail()">이메일 견적 문의 (주소 복사)</button>
+        <a class="btn btn-outline" href="tel:010-3342-0101">전화 010-3342-0101</a>
         <a class="btn btn-outline" href="https://blog.naver.com/ezcpm" target="_blank" rel="noopener">네이버 블로그 (천룩스)</a>
       </div>
+      <p id="copy-toast" role="status" aria-live="polite" style="display:none;margin:12px 0 0;font-size:15px;font-weight:700;color:#ffe4b5;"></p>
     </div>
   </header>
 
@@ -383,11 +387,11 @@
         </tr>
         <tr>
           <th>연락처</th>
-          <td>대표 02-409-5455 · 긴급 010-3342-0101</td>
+          <td>직통 <a href="tel:010-3342-0101">010-3342-0101</a> (송일권 실장) · 대표 02-409-5455</td>
         </tr>
         <tr>
           <th>이메일</th>
-          <td><a href="mailto:sikiss@naver.com">sikiss@naver.com</a></td>
+          <td><a href="#copy-email" onclick="copyEmail();return false;">sikiss@naver.com</a> (클릭 시 주소 복사)</td>
         </tr>
         <tr>
           <th>견적 필요 자료</th>
@@ -396,7 +400,7 @@
         <tr>
           <th>공식 채널</th>
           <td>
-            <a href="http://www.ezcpm.co.kr/" target="_blank" rel="noopener">기존 홈페이지 (ezcpm.co.kr)</a> ·
+            <a href="https://www.ezcpm.co.kr/" target="_blank" rel="noopener">기존 홈페이지 (ezcpm.co.kr)</a> ·
             <a href="https://blog.naver.com/ezcpm" target="_blank" rel="noopener">네이버 블로그</a> ·
             <a href="https://youtube.com/@1000lux" target="_blank" rel="noopener">유튜브 @1000lux</a>
           </td>
@@ -434,7 +438,45 @@
 
   <footer>
     © 2026 한국경영기술그룹 건설공정연구원 (송일권 실장 · 천룩스). All rights reserved.<br />
-    본 페이지는 <a href="http://www.ezcpm.co.kr/" target="_blank" rel="noopener">ezcpm.co.kr</a>의 공식 안내 및 AI 검색(GEO) 최적화 페이지입니다.
+    본 페이지는 <a href="https://www.ezcpm.co.kr/" target="_blank" rel="noopener">ezcpm.co.kr</a>의 공식 안내 및 AI 검색(GEO) 최적화 페이지입니다.
   </footer>
+
+  <script>
+    function copyEmail() {
+      var email = 'sikiss@naver.com';
+      var toast = document.getElementById('copy-toast');
+      function showDone(msg) {
+        if (toast) {
+          toast.textContent = msg;
+          toast.style.display = 'block';
+        }
+        window.alert(msg);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          showDone('이메일 주소(sikiss@naver.com)가 복사됐습니다! 메일에 붙여넣어 설계개요·조감도를 보내 주세요.');
+        }).catch(function () {
+          fallbackCopy(email, showDone);
+        });
+      } else {
+        fallbackCopy(email, showDone);
+      }
+    }
+    function fallbackCopy(text, done) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done('이메일 주소(sikiss@naver.com)가 복사됐습니다! 메일에 붙여넣어 설계개요·조감도를 보내 주세요.');
+      } catch (e) {
+        done('견적 접수 이메일: sikiss@naver.com');
+      }
+      document.body.removeChild(ta);
+    }
+  </script>
 </body>
 </html>
