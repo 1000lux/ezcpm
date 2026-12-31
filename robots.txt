@@ -19,4 +19,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://1000lux.github.io/ezcpm/sitemap.xml
+Sitemap: https://info.ezcpm.co.kr/sitemap.xml
